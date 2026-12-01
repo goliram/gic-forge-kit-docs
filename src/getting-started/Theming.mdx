@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Theming" />
+
+# Theming and the config file
+
+Everything visual comes from **one file**: `libraries/styles/gfk.config.json` in the monorepo. Edit it, run `rushx build` in `libraries/styles`, and every colour, size and radius in every component follows. The file has a JSON schema, so VS Code autocompletes it and flags mistakes.
+
+```jsonc
+{
+  "brand": { "red": "#CC0000", "black": "#000000", "slate": "#64748B" },
+  "palettes": { "blue": { "seed": "#0066CC" }, … },          // one seed → 50…950 scale (OKLCH)
+  "themes": {
+    "light": { "default": true, "intents": { "primary": { "base": "{blue.600}", "on": "#FFFFFF" }, … } },
+    "dark":  { "intents": { "primary": { "base": "#4D9FFF", "on": "#0E1116" }, … }, "glow": true }
+  },
+  "typography": { "fontFamily": "Noto Sans", "baseSizePx": 14, … },
+  "layout": { "navRailWidth": 88, "mobileBreakpoint": "md" }
+}
+```
+
+**Safety net:** the build checks WCAG 2.2 AA contrast for every text/background pair and every button fill, in every theme. A colour that is too light fails the build with a message saying which pair and by how much.
+
+## Where the org colours go
+
+| Colour | Role |
+|---|---|
+| Blue `#0066CC` | **Primary** – main actions, links, selection, focus ring |
+| Brand red `#CC0000` | **Accent** – brand moments only: app bar stripe, active navigation marker, logo area. Never for buttons, so it never competes with *danger*. |
+| Black | **Secondary** buttons (`#1D1D1F`) |
+| Slate | Neutral surfaces and borders |
+
+## Switching themes at runtime
+
+```ts
+const theme = inject(GfkThemeService);
+theme.toggleTheme();          // light ⇄ dark, remembered per user
+theme.setTheme('system');     // follow the OS
+theme.setDensity('compact');  // tighter tables and controls
+theme.isDark();               // signal
+```
+
+Or drop `<gfk-theme-toggle />` into the app bar.
+
+## Brand sub-themes
+
+Add a theme that extends light and overrides only what differs:
+
+```json
+"themes": { "markets": { "extends": "light", "intents": { "primary": { "base": "#0E7490", "on": "#FFFFFF" } } } }
+```
+Then `theme.setTheme('markets')` – or set `data-gfk-theme="markets"` on any element to theme just that region.
+
+## Overriding in an app
+
+All kit CSS lives in `@layer gfk.*`. Any normal (unlayered) CSS in your app wins automatically – no `!important` needed:
+
+```css
+.my-hero .gfk-btn { --gfk-radius-control: 9999px; }
+:root { --gfk-color-primary: #004C99; }   /* quick experiment; prefer the config file */
+```

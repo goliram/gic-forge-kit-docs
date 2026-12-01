@@ -1,0 +1,37 @@
+import { Meta, Canvas, Source } from '@storybook/addon-docs/blocks';
+import * as S from './css-only.stories';
+
+<Meta title="Styles (CSS)/Using the CSS framework" />
+
+# Using `@gic-forge-kit/styles` without Angular
+
+The CSS framework works on any page – server-rendered, legacy, static or another framework. Angular components use exactly these classes, so both look identical.
+
+```html
+<link rel="stylesheet" href="node_modules/@gic-forge-kit/styles/dist/fonts/fonts.css">
+<link rel="stylesheet" href="node_modules/@gic-forge-kit/styles/dist/css/gfk.min.css">
+<html data-gfk-theme="light">
+```
+
+Pick only what you need: `tokens.css` (variables + themes), `base.css`, `components/button.css`, `utilities.css`…
+Sass users can import mixins and breakpoints: `@use '@gic-forge-kit/styles/scss/mixins' as gfk;` then `@include gfk.up(md) { … }`.
+
+## Naming
+- Blocks and elements: `gfk-btn`, `gfk-btn__icon`; modifiers: `gfk-btn--primary`, `gfk-btn--lg`.
+- **State uses ARIA attributes**, so the look cannot drift from what assistive tech hears: `aria-disabled="true"`, `aria-invalid="true"`, `aria-selected`, `aria-current="page"`, `aria-busy`.
+- Everything is inside `@layer gfk.*` – your own CSS always wins.
+
+## Buttons
+<Canvas of={S.Buttons} />
+
+## Forms
+<Canvas of={S.Form} />
+
+## Table
+<Canvas of={S.Table} />
+
+## Feedback and surfaces
+<Canvas of={S.Feedback} />
+
+## Utilities
+A deliberately small set: spacing (`gfk-p-4`, `gfk-mt-2`, `gfk-gap-3`), layout (`gfk-flex`, `gfk-grid`, `gfk-items-center`, `gfk-justify-between`, `gfk-grid-auto`), text (`gfk-text-sm`, `gfk-text-muted`, `gfk-font-semibold`, `gfk-truncate`, `gfk-tabular-nums`) and `gfk-sr-only`. Layout of your pages belongs in your own CSS.

@@ -1,0 +1,35 @@
+import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks';
+import * as F from './foundations.stories';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+All colours are generated from `gfk.config.json`. Swatches on this page are read from the built tokens, so they always match the CSS. Switch the toolbar to **Dark** to see the dark theme.
+
+## Intents (what components use)
+
+Use intents, never raw palette steps, in components and app code: `var(--gfk-color-primary)`, `var(--gfk-color-danger-text)`.
+
+<Canvas of={F.Intents} />
+
+Each intent also has `-hover`, `-active`, `-subtle`, `-subtle-hover`, `-border`, `-text` and `on-` variants, plus `--gfk-glow-{intent}` (dark theme only).
+
+| Intent | Use for |
+|---|---|
+| primary (blue) | Main actions, links, selection, focus |
+| secondary (black) | Strong secondary actions |
+| success / warning / danger / info | Status and feedback – always with an icon or text, never colour alone |
+| neutral | Cancel, tertiary actions, inactive states |
+| accent (brand red) | Brand moments only – app bar stripe, active navigation marker |
+| highlight (violet) | Tags, charts, emphasis that is not a status |
+
+## Surfaces and text
+
+<Canvas of={F.Surfaces} />
+
+## Palettes
+
+Generated in OKLCH from one seed per hue (step 600 is the seed). Numbers on each chip are the contrast of the label colour.
+
+<Canvas of={F.Palettes} />

@@ -1,0 +1,69 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as P from './patterns.stories';
+
+<Meta title="Patterns/Overview" />
+
+# Patterns
+
+Patterns show **how components work together** and record the UX decisions behind a screen, so every team builds the same flows the same way. Each example is live – try it, switch to Dark, and change the viewport to Mobile.
+
+| Pattern | Components used |
+|---|---|
+| [Sign in](#sign-in) | Card, Form field, Input with prefix/suffix, Checkbox, Button (loading), Alert |
+| [Data table page](#data-table-page) | App shell, App bar, Nav rail, Page header, Breadcrumb, Data table, Menu, Dialog (confirm), Toast (undo) |
+| [Form with validation](#form-with-validation) | Card, Form field, Select, Radio group, Checkbox, Progress, Alert, Toast |
+| [Confirm a destructive action](#confirm-a-destructive-action) | Card, Button, Dialog (confirm), Toast (undo), Empty state |
+
+---
+
+## Sign in
+
+<Canvas of={P.Login} />
+
+**Behaviour**
+- Validate on submit and after leaving a field – never while the user is still typing.
+- On submit with errors, move focus to the first invalid field.
+- The submit button shows `loading` (keeps its width, blocks double submits).
+- Server errors appear in an alert **above** the fields, without clearing what was typed.
+- Password visibility toggle is a real button with a changing `aria-label`.
+
+**Do** use `autocomplete="username"` / `current-password`. **Don't** disable the submit button to signal invalid input – users can't discover why.
+
+---
+
+## Data table page
+
+<Canvas of={P.DataTablePage} />
+
+**Behaviour**
+- One primary action per page (“New order”) in the page header.
+- Search top-right, filters in the header row, pagination bottom-right – always in the same place.
+- Row actions live in a ⋮ menu; destructive actions are last and red, separated by a divider.
+- Bulk actions appear only when rows are selected.
+- Destructive action → confirm dialog naming the object → success toast with **Undo**.
+- On mobile: the rail becomes a bottom bar, the table becomes cards, dialogs become bottom sheets.
+
+---
+
+## Form with validation
+
+<Canvas of={P.FormWithValidation} />
+
+**Behaviour**
+- On submit with errors: show an error summary with the count and move focus to it.
+- Field errors appear under the field with an icon (never colour alone) and are linked with `aria-describedby`.
+- Server-side errors use the field’s `[error]` input (try an email starting with `taken`).
+- Optional fields are marked “(optional)”; required ones get an asterisk automatically.
+- Cancel is `outline neutral` on the left, the primary action on the right.
+
+---
+
+## Confirm a destructive action
+
+<Canvas of={P.ConfirmDestructiveAction} />
+
+**Behaviour**
+- The button says exactly what happens (“Delete key”), not “OK”.
+- The dialog title names the object; the confirm button repeats the verb and uses `intent="danger"`.
+- Cancel keeps focus safe – it is the default focus target.
+- Offer Undo in a toast when the action can be reversed; when the list becomes empty, show an empty state with a way forward.

@@ -1,0 +1,61 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as U from './utilities.stories';
+
+<Meta title="Utilities (js-utils)/Reference" />
+
+# @gic-forge-kit/js-utils
+
+Framework-agnostic TypeScript helpers. **Zero dependencies**, ESM, tree-shakable, **SSR-safe** (DOM helpers do nothing on the server), and every function that adds listeners returns a **cleanup function**.
+
+```ts
+import { createId, announce } from '@gic-forge-kit/js-utils/a11y';
+import { formatCurrency } from '@gic-forge-kit/js-utils/format';
+```
+
+| Module | Functions |
+|---|---|
+| `/a11y` | `createId(prefix)`, `announce(message, 'polite' \| 'assertive')`, `prefersReducedMotion()` |
+| `/dom` | `isBrowser()`, `getFocusableElements(root)`, `trapFocus(el)`, `onClickOutside(els, fn)`, `lockScroll()`, `observeResize(el, fn)` |
+| `/keyboard` | `Keys`, `isActivationKey(e)`, `createRovingTabindex(container, { selector, orientation, loop })`, `createTypeahead()` |
+| `/theme` | `setTheme`, `getTheme`, `toggleTheme`, `resolveTheme`, `setDensity`, `getDensity`, `watchSystemTheme`, `THEME_PREPAINT_SNIPPET` |
+| `/color` | `contrastRatio(a, b)`, `meetsWcag(fg, bg, level, size)`, `readableTextColor(bg)`, `hexToRgb`, `rgbToHex`, `luminance`, `readCssVar(name)` |
+| `/format` | `formatNumber`, `formatCurrency`, `formatPercent`, `formatDate`, `formatRelativeTime`, `formatFileSize`, `setDefaultLocale` |
+| `/events` | `debounce` (with `cancel`/`flush`), `throttle`, `rafThrottle`, `Emitter<Events>` |
+| `/object` | `deepMerge` (prototype-pollution safe), `pick`, `omit`, `isPlainObject` |
+| `/string` | `slugify`, `kebabCase`, `titleCase`, `truncate`, `escapeHtml`, `initials` |
+| `/storage` | `storage.get/set/remove` (JSON, never throws, `gfk:` namespace), `createStorage(ns, 'local' \| 'session')` |
+| `/svg` | `sanitizeSvg(markup)`, `normalizeSvg(markup)` |
+| `/validation` | `isRequired`, `isEmail`, `isUrl`, `isNumeric`, `minLength`, `maxLength`, `min`, `max`, `matches`, `passwordStrength` |
+
+## Contrast checker (`/color`)
+
+The same maths the token build uses to enforce WCAG AA.
+
+<Canvas of={U.ContrastChecker} />
+
+## Formatting and strings (`/format`, `/string`, `/validation`)
+
+<Canvas of={U.Formatting} />
+
+## Examples
+
+```ts
+// Focus trap for a custom panel
+const release = trapFocus(panel);
+// … later
+release();
+
+// Roving tabindex for a toolbar (arrow keys move between buttons)
+const stop = createRovingTabindex(toolbar, { selector: 'button', orientation: 'horizontal' });
+
+// Screen-reader announcement
+announce('3 results');
+
+// Debounced save with flush on blur
+const save = debounce(() => api.save(form.value), 500);
+input.addEventListener('blur', () => save.flush());
+
+// Typed events
+const bus = new Emitter<{ saved: { id: string } }>();
+const off = bus.on('saved', ({ id }) => console.log(id));
+```

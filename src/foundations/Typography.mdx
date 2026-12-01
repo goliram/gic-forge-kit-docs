@@ -1,0 +1,19 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as F from './foundations.stories';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+**Noto Sans** at a **14px base** (`--gfk-font-size-base: 0.875rem`). Sizes are in `rem`, so the user's browser font size and zoom keep working; the kit never changes `html { font-size }`.
+
+<Canvas of={F.TypeScale} />
+
+| Weight | Token | Use |
+|---|---|---|
+| 400 | `--gfk-font-weight-regular` | Body text |
+| 500 | `--gfk-font-weight-medium` | Buttons, labels, navigation |
+| 600 | `--gfk-font-weight-semibold` | Headings, table headers |
+| 700 | `--gfk-font-weight-bold` | Rare emphasis |
+
+Headings `h1`–`h6` are styled by the base layer. Utility classes: `gfk-text-{xs…4xl}`, `gfk-text-muted`, `gfk-font-medium`, `gfk-tabular-nums` (for numbers in tables).

@@ -1,0 +1,19 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as F from './foundations.stories';
+
+<Meta title="Foundations/Spacing, shape and depth" />
+
+# Spacing, shape and depth
+
+A 4px grid, soft radii and low, wide shadows give the calm Apple-like feel. In the dark theme, depth comes from lighter borders and subtle neon glows instead of heavy shadows.
+
+<Canvas of={F.SpacingAndShape} />
+
+| Token group | Values |
+|---|---|
+| `--gfk-space-*` | 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px |
+| `--gfk-radius-*` | sm 6 · md 8 (controls) · lg 12 (cards) · xl 18 (dialogs) · full |
+| `--gfk-control-height-*` | sm 28 · md 36 · lg 44 (compact density: −4) |
+| `--gfk-z-*` | dropdown 1000 · sticky 1100 · overlay 1200 · modal 1300 · popover 1400 · toast 1500 · tooltip 1600 |
+| Motion | fast 120 · normal 200 · slow 320 ms; disabled under `prefers-reduced-motion` |
+| Breakpoints | sm 576 · md 768 (mobile layout below this) · lg 1024 · xl 1280 · 2xl 1536 |

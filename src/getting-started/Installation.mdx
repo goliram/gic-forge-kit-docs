@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Installation" />
+
+# Installation
+
+## 1. Install the packages
+
+```bash
+npm install @gic-forge-kit/ngx @gic-forge-kit/styles @gic-forge-kit/js-utils @angular/cdk @angular/aria
+npm install @material-symbols/svg-400   # default icon set (optional)
+```
+
+> **Trial phase:** the packages are not on a registry yet. The starter template and this docs site install them from `.tgz` files in `vendor/`. In your organisation they will come from JFrog Artifactory – only the registry URL in `.npmrc` changes.
+
+## 2. Add the styles (angular.json)
+
+```json
+"styles": [
+  "@gic-forge-kit/styles/fonts.css",
+  "@gic-forge-kit/styles/gfk.css",
+  "@angular/cdk/overlay-prebuilt.css",
+  "src/styles.scss"
+],
+"assets": [
+  { "glob": "**/*.svg", "input": "node_modules/@material-symbols/svg-400/outlined", "output": "assets/gfk-icons/material/outlined" }
+]
+```
+
+`fonts.css` self-hosts **Noto Sans** (400–700) from npm, so it works on networks that block Google Fonts. Prefer the CDN? Use `@gic-forge-kit/styles/fonts-google-cdn.css` instead.
+
+## 3. Provide the kit (app.config.ts)
+
+```ts
+import { provideGfk, provideGfkIcons, withMaterialSymbols } from '@gic-forge-kit/ngx';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideGfk({ theme: 'light' }),            // light is the default; dark only by user choice
+    provideGfkIcons(withMaterialSymbols()),
+  ],
+};
+```
+
+## 4. Avoid a theme flash (index.html)
+
+```html
+<html lang="en" data-gfk-theme="light">
+<head>
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('gfk:theme');d.setAttribute('data-gfk-theme',t||'light')}catch(e){}})();</script>
+```
+
+## 5. Use components
+
+Every component is its own entry point, so you only ship what you import:
+
+```ts
+import { GfkButton } from '@gic-forge-kit/ngx/button';
+import { GFK_DATA_TABLE } from '@gic-forge-kit/ngx/data-table';
+
+@Component({ imports: [GfkButton, GFK_DATA_TABLE], … })
+```
+
+| Entry point | Exports |
+|---|---|
+| `@gic-forge-kit/ngx` | `provideGfk`, `GfkThemeService`, `GfkBreakpoints`, `GfkIcon`, icon sets, types |
+| `/button` | `GfkButton`, `GfkButtonGroup`, `provideGfkButtonDefaults` |
+| `/data-table` | `GfkDataTable`, `GFK_DATA_TABLE`, column types, engine helpers |
+| `/form-field` | `GfkFormField`, `GfkInput`, `GfkPrefix`, `GfkSuffix`, `provideGfkErrorMessages` |
+| `/choice` | `GfkCheckbox`, `GfkSwitch`, `GfkRadioGroup`, `GfkRadio` |
+| `/dialog` | `GfkDialogService` (`open`, `confirm`), dialog layout pieces |
+| `/layout` | `GfkShell`, `GfkAppBar`, `GfkNavRail`, `GfkNavRailItem`, `GfkPageHeader`, `GfkBreadcrumb`, `GfkThemeToggle` |
+| `/tabs`, `/menu`, `/tooltip`, `/toast`, `/pagination`, `/alert`, `/badge`, `/card`, `/avatar`, `/progress`, `/spinner`, `/empty-state` | one component family each |
+
+## Fastest start: the starter template
+
+```bash
+git clone <starter repo url> my-app
+cd my-app
+npm run init     # asks for name, title, description, port…
+npm start
+```

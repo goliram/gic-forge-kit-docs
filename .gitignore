@@ -1,0 +1,6 @@
+node_modules/
+storybook-static/
+.angular/
+dist/
+*.log
+.DS_Store

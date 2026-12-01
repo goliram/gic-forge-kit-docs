@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# GIC Forge Kit
+
+One design language for GIC applications: one set of tokens, two themes, one component library.
+
+| Package | What it is | Use it when |
+|---|---|---|
+| `@gic-forge-kit/styles` | CSS framework: design tokens, light/dark themes, Noto Sans typography, component CSS, a few utilities | Any web page – Angular or not |
+| `@gic-forge-kit/js-utils` | Framework-agnostic TypeScript helpers: DOM, accessibility, keyboard, theme, colour, formatting | Any JavaScript/TypeScript app |
+| `@gic-forge-kit/ngx` | Angular 22 components: standalone, signal-based, accessible, mobile-ready – including a full data table | Angular apps |
+
+## Design principles
+
+- **Calm by default.** Apple-style light theme: off-white page, white cards, hairline borders, soft shadows. Colour is used for meaning, not decoration.
+- **Dark by choice.** A neon, eye-comfort dark theme that users switch on. Never pure black, never pure white text.
+- **One source of truth.** Every colour, size and radius comes from `gfk.config.json`. Change the brand there and everything follows.
+- **Accessible by construction.** WCAG 2.2 AA contrast is checked at build time; every component works with the keyboard and screen readers.
+- **Mobile first-class.** Navigation becomes a bottom tab bar, tables become cards, dialogs become bottom sheets.
+
+## Where to go next
+
+- **Getting started** – install, set up an Angular app, theming, icons
+- **Foundations** – colours, typography, spacing, shape and motion
+- **Styles (CSS)** – using the CSS framework without Angular
+- **Components** – every Angular component with live examples and API
+- **Patterns** – screens built from several components (login, data table page, confirm flows, forms, app shell)
+- **Utilities (js-utils)** – helper modules with examples
+
+Use the toolbar to switch **Light / Dark** and the **viewport** (mobile / tablet / desktop) on any story.

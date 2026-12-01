@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Icons" />
+
+# Icons
+
+- **Default:** Google **Material Symbols** as SVG (Apache-2.0, free), loaded on demand from `/assets/gfk-icons/material`.
+- **Pluggable:** add any number of other sets – Clarity, your own SVG folder, inline literals – side by side.
+- **Safe:** every SVG is sanitised (no scripts, handlers or external links) before it is inserted.
+- **Zero setup fallback:** components use internal `gfk:*` aliases with a small built-in set, so they render even before you configure icons.
+
+```ts
+provideGfkIcons(
+  withMaterialSymbols({ style: 'outlined' }),                    // <gfk-icon name="home" />
+  withClarityIcons([userIcon, cogIcon]),                         // <gfk-icon name="clarity:user" />
+  withSvgIconSet('app', { url: (n) => `/assets/icons/${n}.svg` }), // <gfk-icon name="app:logo" />
+  withIconAliases({ 'gfk:close': 'clarity:times' }),             // re-skin the components' own icons
+)
+```
+
+```html
+<gfk-icon name="search" />                         <!-- decorative: aria-hidden -->
+<gfk-icon name="warning" label="Warning" size="lg" /> <!-- meaningful: role="img" + aria-label -->
+```
+
+Sizes: `xs` 14 · `sm` 16 · `md` 20 (default) · `lg` 24 · `xl` 32. Icons take the current text colour.
+
+### Clarity icons
+
+`@cds/core` exports each shape separately; import only what you use and pass the shapes – the kit does not depend on Clarity:
+
+```ts
+import { userIcon } from '@cds/core/icon/shapes/user.js';
+provideGfkIcons(withMaterialSymbols(), withClarityIcons([userIcon]));
+```

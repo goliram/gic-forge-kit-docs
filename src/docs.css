@@ -1,0 +1,9 @@
+/* Helpers used only inside the docs pages. */
+.docs-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.docs-swatch { border: 1px solid var(--gfk-color-border); border-radius: var(--gfk-radius-lg); overflow: hidden; background: var(--gfk-color-surface); font-size: 12px; }
+.docs-swatch__chip { height: 64px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px; font-weight: 600; }
+.docs-swatch__meta { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.docs-swatch__meta code { font-size: 11px; color: var(--gfk-color-text-muted); }
+.docs-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.docs-stack { display: flex; flex-direction: column; gap: 16px; }
+.docs-frame { border: 1px dashed var(--gfk-color-border); border-radius: var(--gfk-radius-lg); padding: 16px; background: var(--gfk-color-bg); }

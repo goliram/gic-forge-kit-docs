@@ -1,0 +1,129 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as T from './data-table.stories';
+
+<Meta title="Components/Data table/Docs" />
+
+# Data table
+
+The workhorse for data-heavy apps. Everything is configurable per table, and app-wide through `provideGfkDataTableDefaults()`.
+
+- **Global search** top-right (debounced, every word must match, accent-insensitive)
+- **Sorting** per column (none → ascending → descending), stable, empty values always last
+- **Column filters** row – text (contains) or select (options from the data or your list)
+- **Pagination** bottom-right with page size, summary, first/last
+- **Selection** single or multiple, select-all on page, bulk action bar
+- **Column visibility** menu, **CSV export** (filtered + sorted rows, formula-injection safe)
+- **Row click**, **row actions**, **custom cell / header / card / empty templates**
+- **Loading** (skeleton rows or progress bar) and **empty / no-results** states
+- **Mobile**: rows become **cards** below the breakpoint
+- **Server-side mode**: the table emits one `query` object; you fetch the page
+- **Remembers** page size, sort and hidden columns per user with `stateKey`
+- Sticky header and sticky first column, compact density, striped rows, max height
+
+<Canvas of={T.AllFeatures} />
+
+## Quick start
+
+```ts
+import { GFK_DATA_TABLE, GfkColumn } from '@gic-forge-kit/ngx/data-table';
+
+columns: GfkColumn<Order>[] = [
+  { key: 'id', header: 'Order', sticky: true, mobile: 'subtitle' },
+  { key: 'customer.name', header: 'Customer', mobile: 'title' },        // dot paths work
+  { key: 'status', header: 'Status', filter: 'select', badge: (v) => v === 'Paid' ? 'success' : 'warning' },
+  { key: 'total', header: 'Total', type: 'currency', currency: 'SGD', align: 'end' },
+  { key: 'placed', header: 'Placed', type: 'datetime' },
+];
+```
+```html
+<gfk-data-table title="Orders" [data]="orders()" [columns]="columns" filterable exportable selectable="multiple" stateKey="orders" />
+```
+
+## Table inputs
+
+| Input | Default | Description |
+|---|---|---|
+| `data` | `[]` | Rows (client-side) or the current page (server-side) |
+| `columns` | – | Column definitions (below) |
+| `trackBy` | `'id'` | Property name or function giving row identity |
+| `title`, `subtitle`, `caption` | – | Heading; `caption` is the accessible name when there is no title |
+| `searchable` | `true` | Global search box (top right) |
+| `searchPlaceholder`, `searchDebounce` | `'Search'`, `250` | |
+| `sortable` | `true` | Header sorting (per column `sortable: false`) |
+| `filterable` | `false` | Column filter row |
+| `paginated`, `pageSizeOptions` | `true`, `[10,25,50,100]` | |
+| `selectable` | `'none'` | `'single'` or `'multiple'` |
+| `rowClickable` | `false` | Rows focusable; Enter/click emits `rowClick` |
+| `columnToggle` | `true` | Column visibility menu |
+| `exportable`, `exportFileName` | `false`, `'export'` | CSV download |
+| `refreshable` | `false` | Refresh button → `refresh` event |
+| `loading` | `false` | Skeleton rows (no data yet) or top progress bar |
+| `density` | `'comfortable'` | `'compact'` for dense screens |
+| `striped`, `maxHeight` | `false`, – | |
+| `mobileView` | `'cards'` | `'table'` keeps a horizontally scrolling table on phones |
+| `mobileBreakpoint` | app config (768) | Per-table override in px |
+| `stateKey` | – | Persist page size, sort, hidden columns in localStorage |
+| `serverSide`, `total` | `false`, – | Server mode and total row count |
+| `labels` | English | Any text, for translation |
+
+**Two-way state:** `[(search)]`, `[(sort)]`, `[(filters)]`, `[(pageIndex)]`, `[(pageSize)]`, `[(selection)]`.
+**Events:** `rowClick`, `refresh`, `query` (server mode: `{ search, sort, filters, pageIndex, pageSize }`).
+
+## Column options
+
+| Option | Description |
+|---|---|
+| `key`, `header` | Id and label; `key` is also the property path read from each row |
+| `value(row)` | Custom accessor used for sort, search, filter and display |
+| `format(value, row)` | Custom display text |
+| `type` | `text` · `number` · `currency` (+ `currency`) · `date` · `datetime` · `boolean` |
+| `sortable`, `sortCompare(a, b)` | Opt out or custom comparison |
+| `searchable` | Include in global search (default `true`) |
+| `filter`, `filterOptions` | `'text'` (default) · `'select'` · `'none'` |
+| `align`, `width`, `minWidth`, `wrap` | Layout |
+| `hidden`, `hideable` | Initial visibility; can the user toggle it |
+| `sticky` | Stick to the left on horizontal scroll |
+| `badge(value, row)` | Render as a status badge – return an intent |
+| `cellClass` | String or `(row) => string` |
+| `mobile` | Role in the card: `'title'` · `'subtitle'` · `'field'` · `'hidden'` |
+| `exportable` | Include in CSV (default `true`) |
+
+## Templates
+
+```html
+<ng-template gfkCell="status" let-row let-value="value">…</ng-template>      <!-- one column -->
+<ng-template gfkHeaderCell="total" let-col>…</ng-template>                     <!-- header -->
+<ng-template gfkRowActions let-row>…</ng-template>                            <!-- actions column / card footer -->
+<ng-template gfkCard let-row>…</ng-template>                                  <!-- whole mobile card -->
+<ng-template gfkEmpty let-searching="searching">…</ng-template>               <!-- empty / no results -->
+<button gfkButton gfkTableActions>New</button>                                <!-- toolbar, left of search -->
+<button gfkButton gfkBulkActions>Delete</button>                              <!-- selection bar -->
+```
+Add `[gfkCellOf]="rows()"` for a typed `let-row`.
+
+## Server-side
+
+<Canvas of={T.ServerSide} />
+
+The engine functions used by the table (`searchRows`, `filterRows`, `sortRows`, `pageRows`, `toCsv`) are exported – reuse them in a Node API or a mock.
+
+## Mobile cards
+
+<Canvas of={T.MobileCards} />
+
+## States, density and scrolling
+
+<Canvas of={T.LoadingAndEmpty} />
+<Canvas of={T.CompactStripedScroll} />
+
+## App-wide defaults
+
+```ts
+providers: [provideGfkDataTableDefaults({ pageSize: 25, exportable: true, labels: { search: 'Suchen' } })]
+```
+
+## Accessibility
+- Real `<table>` with `<caption>`, `scope="col"` and `aria-sort` on sortable headers; sort controls are buttons.
+- Checkboxes have labels; selected rows have `aria-selected`.
+- Result counts are announced to screen readers after searching/filtering.
+- Clickable rows are focusable and respond to Enter; buttons inside rows don't trigger the row.

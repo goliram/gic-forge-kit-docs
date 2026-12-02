@@ -8,10 +8,16 @@ import * as S from './css-only.stories';
 The CSS framework works on any page – server-rendered, legacy, static or another framework. Angular components use exactly these classes, so both look identical.
 
 ```html
-<link rel="stylesheet" href="node_modules/@gic-forge-kit/styles/dist/fonts/fonts.css">
-<link rel="stylesheet" href="node_modules/@gic-forge-kit/styles/dist/css/gfk.min.css">
 <html data-gfk-theme="light">
+<!-- Noto Sans: link the font files directly (fonts.css needs a bundler), or use dist/fonts/fonts-google-cdn.css -->
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans/700.css">
+<link rel="stylesheet" href="node_modules/@gic-forge-kit/styles/dist/css/gfk.min.css">
 ```
+
+With a bundler (Vite, webpack, Angular CLI) import `@gic-forge-kit/styles/fonts.css` and `@gic-forge-kit/styles/gfk.css` instead.
 
 Pick only what you need: `tokens.css` (variables + themes), `base.css`, `components/button.css`, `utilities.css`…
 Sass users can import mixins and breakpoints: `@use '@gic-forge-kit/styles/scss/mixins' as gfk;` then `@include gfk.up(md) { … }`.

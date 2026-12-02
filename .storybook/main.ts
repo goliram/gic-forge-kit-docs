@@ -9,7 +9,6 @@ const config: StorybookConfig = {
     '@storybook/addon-themes',
   ],
   framework: { name: '@storybook/angular', options: {} },
-  staticDirs: [{ from: '../src/assets', to: '/docs-assets' }],
   docs: { defaultName: 'Docs' },
   core: { disableTelemetry: true },
 };

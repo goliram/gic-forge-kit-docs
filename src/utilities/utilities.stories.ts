@@ -24,7 +24,7 @@ import { GFK_FORM_FIELD } from '@gic-forge-kit/ngx/form-field';
   `,
 })
 class ContrastDemo {
-  protected readonly fg = signal('#0066CC');
+  protected readonly fg = signal('#097BB8');
   protected readonly bg = signal('#FFFFFF');
   private safe(fn: () => string | boolean): string | boolean {
     try {

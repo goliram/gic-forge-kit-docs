@@ -9,10 +9,10 @@ Everything visual comes from **one file**: `libraries/styles/gfk.config.json` in
 ```jsonc
 {
   "brand": { "red": "#CC0000", "black": "#000000", "slate": "#64748B" },
-  "palettes": { "blue": { "seed": "#0066CC" }, … },          // one seed → 50…950 scale (OKLCH)
+  "palettes": { "blue": { "seed": "#097BB8" }, … },          // one seed → 50…950 scale (OKLCH)
   "themes": {
     "light": { "default": true, "intents": { "primary": { "base": "{blue.600}", "on": "#FFFFFF" }, … } },
-    "dark":  { "intents": { "primary": { "base": "#4D9FFF", "on": "#0E1116" }, … }, "glow": true }
+    "dark":  { "intents": { "primary": { "base": "#00AAFF", "on": "#0E1116" }, … }, "glow": true }
   },
   "typography": { "fontFamily": "Noto Sans", "baseSizePx": 14, … },
   "layout": { "navRailWidth": 88, "mobileBreakpoint": "md" }
@@ -25,7 +25,9 @@ Everything visual comes from **one file**: `libraries/styles/gfk.config.json` in
 
 | Colour | Role |
 |---|---|
-| Blue `#0066CC` | **Primary** – main actions, links, selection, focus ring |
+| GIC sky blue `#097BB8` (dark `#00AAFF`) | **Primary** – main actions, selection, focus ring |
+| Indigo `#3B3B97` (dark `#7982E5`) | **Links** (`--gfk-color-link`) |
+| Yellow `#FFB70F` with dark text | **Warning** in both themes |
 | Brand red `#CC0000` | **Accent** – brand moments only: app bar stripe, active navigation marker, logo area. Never for buttons, so it never competes with *danger*. |
 | Black | **Secondary** buttons (`#1D1D1F`) |
 | Slate | Neutral surfaces and borders |

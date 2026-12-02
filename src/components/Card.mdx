@@ -1,0 +1,45 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as D from './display.stories';
+
+<Meta title="Components/Display and feedback/Card" />
+
+# Card
+
+A surface that groups related content and actions: a summary tile, a settings section, an item in a grid.
+
+**Use** to separate independent chunks of content on a page or in a grid.
+**Don't use** cards inside cards, or to wrap a whole page – that is what the page layout is for.
+
+<Canvas of={D.Cards} />
+
+```ts
+import { GFK_CARD, GfkDivider } from '@gic-forge-kit/ngx/card';
+```
+```html
+<gfk-card>
+  <gfk-card-header title="Orders" subtitle="Last 30 days">
+    <button gfkButton variant="ghost" size="sm" gfkCardActions>View all</button>
+  </gfk-card-header>
+  <gfk-card-body>…</gfk-card-body>
+  <gfk-card-footer><button gfkButton>Open</button></gfk-card-footer>
+</gfk-card>
+```
+
+## Anatomy
+
+`gfk-card` · `gfk-card-header` (title, subtitle, `[gfkCardActions]`) · `gfk-card-body` · `gfk-card-footer`. Use `gfk-divider` (or `<hr gfkDivider>`) between sections, `vertical` for side-by-side content.
+
+## Accessibility
+
+- The header title is an `<h3>`. Make sure it fits the page's heading order (page `h1` → section `h2` → card `h3`).
+- `interactive` only adds hover and focus styles. If the whole card opens something, put a real link or button inside (for example on the title) rather than a click handler on the card.
+- Dividers have `role="separator"`; vertical ones also get `aria-orientation="vertical"`.
+
+## API
+
+| Component | Input | Default | Description |
+|---|---|---|---|
+| `gfk-card` | `variant` | `'outlined'` | `outlined`, `elevated`, `flat` |
+| | `interactive` | `false` | Hover/focus styles for clickable cards |
+| `gfk-card-header` | `title`, `subtitle` | – | Heading text |
+| `gfk-divider` | `vertical` | `false` | Vertical separator |

@@ -1,0 +1,42 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as N from './navigation.stories';
+
+<Meta title="Components/Navigation and layout/Pagination" />
+
+# Pagination
+
+Moves through a long list one page at a time, with page size and a "1–10 of 230" summary.
+
+**Use** under lists and tables that you page yourself. The data table already includes it.
+**Don't use** for a handful of items (show them all) or for feeds where "Load more" fits better.
+
+<Canvas of={N.Pagination} />
+
+```ts
+import { GfkPagination } from '@gic-forge-kit/ngx/pagination';
+```
+```html
+<gfk-pagination [length]="total()" [(pageIndex)]="page" [(pageSize)]="size" (page)="load($event)" />
+```
+
+`(page)` emits `{ pageIndex, pageSize, length }`. When the page size changes, the first item on screen stays on screen.
+
+## Accessibility
+
+- A `navigation` landmark named "Pagination".
+- Every button has a full name ("Next page", "Page 4"); the current page has `aria-current="page"`.
+- First/previous are disabled on the first page, next/last on the last.
+- Change the wording or translate with `[labels]` or app-wide with the `GFK_PAGINATION_LABELS` token.
+
+## API
+
+| Input / model / output | Default | Description |
+|---|---|---|
+| `length` | required | Total number of items |
+| `pageIndex` (model) | `0` | Zero-based page |
+| `pageSize` (model) | `10` | Items per page |
+| `pageSizeOptions` | `[10, 25, 50, 100]` | |
+| `showPageSize`, `showSummary`, `showFirstLast` | `true` | Hide parts you don't need |
+| `maxPages` | `5` | Page buttons shown before using "…" |
+| `labels` | English | `Partial<GfkPaginationLabels>` |
+| `(page)` | – | `GfkPageEvent` on every change |

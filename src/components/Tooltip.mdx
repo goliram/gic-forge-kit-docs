@@ -1,0 +1,43 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as O from './overlays.stories';
+
+<Meta title="Components/Overlays/Tooltip" />
+
+# Tooltip
+
+A short hint shown on hover and keyboard focus.
+
+**Use** to name icon-only buttons and to explain a value or abbreviation in a few words.
+**Don't use** for essential information or anything interactive – touch screens have no hover, and the tooltip disappears when focus moves.
+
+<Canvas of={O.Tooltip} />
+
+```ts
+import { GfkTooltip } from '@gic-forge-kit/ngx/tooltip';
+```
+```html
+<button gfkButton variant="ghost" iconOnly aria-label="Refresh" gfkTooltip="Refresh data">
+  <gfk-icon name="gfk:refresh" />
+</button>
+<span gfkTooltip="Goods and Services Tax" gfkTooltipPosition="bottom" tabindex="0">GST</span>
+```
+
+## Behaviour
+
+- Appears after **400 ms** on hover, **immediately** on keyboard focus.
+- Hides on mouse leave, blur and **Escape**.
+- Flips to the opposite side when there is no room.
+
+## Accessibility
+
+- The tooltip has `role="tooltip"` and is linked to its trigger with `aria-describedby` while visible.
+- It **describes**, it does not **name**: icon-only buttons still need `aria-label`.
+- The trigger must be focusable – add `tabindex="0"` to non-interactive elements, as in the GST example.
+
+## API
+
+| Input | Default | Description |
+|---|---|---|
+| `gfkTooltip` | required | Text; empty text shows nothing |
+| `gfkTooltipPosition` | `'top'` | `top`, `bottom`, `start`, `end` |
+| `gfkTooltipDelay` | `400` | Hover delay in ms |

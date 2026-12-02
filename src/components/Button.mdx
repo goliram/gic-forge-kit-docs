@@ -1,0 +1,63 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as B from './button.stories';
+
+<Meta title="Components/Button/Docs" />
+
+# Button
+
+Runs an action. Use `<a gfkButton>` when it navigates, `<button gfkButton>` when it does something.
+
+**Use** for the main action of a page or dialog (one `solid` primary per view), secondary actions (`outline`, `soft`, `ghost`), and icon-only toolbar actions.
+**Don't use** for navigation inside running text (use a link), or for on/off settings (use a switch).
+
+<Canvas of={B.Variants} />
+
+```ts
+import { GfkButton, GfkButtonGroup } from '@gic-forge-kit/ngx/button';
+```
+```html
+<button gfkButton>Save</button>
+<button gfkButton variant="outline" intent="neutral">Cancel</button>
+<button gfkButton intent="danger" [loading]="deleting()">Delete invoice</button>
+<a gfkButton variant="link" routerLink="/help">Help</a>
+```
+
+## Sizes, shapes and icons
+
+<Canvas of={B.SizesAndShapes} />
+<Canvas of={B.WithIcons} />
+
+Icons placed before the label go first; mark trailing icons with `gfkIconEnd`.
+
+## States
+
+<Canvas of={B.States} />
+
+`disabled` and `loading` block clicks but **keep the button focusable**, so keyboard and screen-reader users still find it and can hear why it is unavailable. Prefer explaining why (hint, tooltip) over silently disabling.
+
+## Groups
+
+<Canvas of={B.Group} />
+
+## Accessibility
+
+- Disabled uses `aria-disabled="true"` instead of the `disabled` attribute (stays in the tab order). Disabled links get `tabindex="-1"`.
+- Loading sets `aria-busy="true"` and shows a spinner; keep the label so the action stays named.
+- **Icon-only buttons need `aria-label`**; add a `gfkTooltip` with the same text for sighted users.
+- `gfkButtonGroup` adds `role="group"`; give it an `aria-label` when the purpose is not obvious.
+- Destructive actions use `intent="danger"`, an explicit verb ("Delete invoice", not "OK") and usually a confirm dialog.
+
+## API
+
+| Input | Default | Description |
+|---|---|---|
+| `variant` | `'solid'` | `solid`, `outline`, `soft`, `ghost`, `link` |
+| `intent` | `'primary'` | `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `neutral`, `accent`, `highlight` |
+| `size` | `'md'` | `sm`, `md`, `lg` (28 / 36 / 44px; −4px in compact density) |
+| `pill` | `false` | Fully rounded |
+| `block` | `false` | Full width |
+| `iconOnly` | `false` | Square, label hidden – needs `aria-label` |
+| `loading` | `false` | Spinner, `aria-busy`, clicks blocked |
+| `disabled` | `false` | `aria-disabled`, clicks blocked, still focusable |
+
+App-wide defaults: `provideGfkButtonDefaults({ variant, intent, size, pill })`.

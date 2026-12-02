@@ -1,0 +1,50 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as O from './overlays.stories';
+
+<Meta title="Components/Overlays/Menu" />
+
+# Menu
+
+A list of actions that opens from a button: row actions, "More" menus, column visibility.
+
+**Use** for 3–10 actions that don't need to be visible all the time.
+**Don't use** for navigation between pages (use the navigation rail or links) or for picking a form value (use a select).
+
+<Canvas of={O.Menu} />
+
+```ts
+import { GFK_MENU } from '@gic-forge-kit/ngx/menu';
+```
+```html
+<button gfkButton variant="ghost" iconOnly aria-label="More actions" [gfkMenuTriggerFor]="more">
+  <gfk-icon name="gfk:more" />
+</button>
+<ng-template #more>
+  <div gfkMenu>
+    <div gfkMenuLabel>Invoice</div>
+    <button gfkMenuItem (triggered)="edit()">Edit</button>
+    <button gfkMenuItemCheckbox [checked]="pinned()" (triggered)="togglePin()">Pinned</button>
+    <div gfkMenuSeparator></div>
+    <button gfkMenuItem intent="danger" (triggered)="remove()">Delete</button>
+  </div>
+</ng-template>
+```
+
+## Accessibility
+
+Built on the CDK Menu (WAI-ARIA menu pattern):
+
+- The trigger gets `aria-haspopup` and `aria-expanded`; items are `menuitem` / `menuitemcheckbox` with `aria-checked`.
+- **Keyboard:** Enter, Space or ↓ opens and focuses the first item; ↑/↓ move, Home/End jump, typing a letter jumps to the matching item, Escape closes and returns focus to the trigger.
+- Disabled items stay in the list (`aria-disabled`) so users know the action exists.
+- Use `(triggered)`, not `(click)` – it also fires for keyboard activation.
+
+## API
+
+| Directive | Inputs / outputs | Description |
+|---|---|---|
+| `[gfkMenuTriggerFor]` | `gfkMenuTriggerFor`, `gfkMenuPosition`, `gfkMenuTriggerData`, `(menuOpened)`, `(menuClosed)` | Opens the menu template |
+| `[gfkMenu]` | `(closed)` | The menu panel |
+| `[gfkMenuItem]` | `intent` (`default` / `danger`), `disabled`, `(triggered)` | An action |
+| `[gfkMenuItemCheckbox]` | `checked`, `disabled`, `(triggered)` | An on/off item |
+| `[gfkMenuSeparator]`, `[gfkMenuLabel]` | – | Divider and group heading |

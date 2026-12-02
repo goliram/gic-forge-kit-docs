@@ -1,0 +1,78 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as N from './navigation.stories';
+
+<Meta title="Components/Navigation and layout/App shell" />
+
+# App shell, navigation rail and page header
+
+The frame of an application: an app bar on top, a navigation rail on the left (a bottom tab bar on mobile), and the main content with a page header.
+
+**Use** `gfk-shell` once, in the root component. **Don't** nest shells or build your own skip link – the shell has one.
+
+<Canvas of={N.AppShell} />
+<Canvas of={N.AppShellMobile} />
+
+```ts
+import { GFK_LAYOUT } from '@gic-forge-kit/ngx/layout';
+```
+```html
+<gfk-shell>
+  <gfk-app-bar>
+    <a gfkAppBarBrand routerLink="/">Trade Portal</a>
+    <gfk-theme-toggle />
+  </gfk-app-bar>
+
+  <gfk-nav-rail>
+    <a gfkNavRailItem icon="home" label="Home" routerLink="/" routerLinkActive="is-active" ariaCurrentWhenActive="page"></a>
+    <a gfkNavRailItem icon="inbox" label="Inbox" [badge]="unread()" routerLink="/inbox" routerLinkActive="is-active" ariaCurrentWhenActive="page"></a>
+    <a gfkNavRailFooter gfkNavRailItem icon="settings" label="Settings" routerLink="/settings"></a>
+  </gfk-nav-rail>
+
+  <router-outlet />
+</gfk-shell>
+```
+```html
+<!-- in each page -->
+<gfk-page-header title="Orders" subtitle="All regions">
+  <gfk-breadcrumb [items]="[{ label: 'Home', href: '/' }, { label: 'Orders' }]" />
+  <button gfkButton>New order</button>
+</gfk-page-header>
+```
+
+## Breadcrumb
+
+<Canvas of={N.Breadcrumb} />
+
+Every item except the last is a link; the last is the current page.
+
+## Responsive behaviour
+
+Below the `md` breakpoint (`layout.mobileBreakpoint` in `gfk.config.json`) the rail becomes a bottom tab bar. Keep rail items to **five or fewer** so they fit; put the rest in a menu. Rail width (88px), app bar height and bottom bar height come from the same config file.
+
+## Accessibility
+
+- "Skip to content" is the first focusable element and jumps to `<main>` (focusable, `tabindex="-1"`).
+- Landmarks: the app bar is `banner`, the rail is `navigation` (named by `label`), the content is `main`, the breadcrumb is a second `navigation` named "Breadcrumb".
+- The active rail item and the last breadcrumb get `aria-current="page"`. With the router, use `ariaCurrentWhenActive="page"`; without it, set `active`.
+- The rail badge itself is hidden from screen readers; its value is added to the item's name instead ("Inbox, 3").
+- The page header title is the page's single `<h1>`.
+- The theme toggle names the action it will take ("Switch to dark mode").
+
+## API
+
+| Component | Input | Default | Description |
+|---|---|---|---|
+| `gfk-shell` | `mainId` | `'gfk-main'` | Id of `<main>` (skip-link target) |
+| | `skipLabel` | `'Skip to content'` | |
+| | `noRail` | `false` | Layout without a navigation rail |
+| `gfk-nav-rail` | `label` | `'Main'` | Accessible name of the navigation |
+| `[gfkNavRailItem]` | `icon`, `label` | required | Icon above label |
+| | `badge` | – | Count or short text |
+| | `active` | `false` | Current page when not using `routerLinkActive` |
+| `gfk-page-header` | `title` | required | Page `<h1>` |
+| | `subtitle` | – | |
+| `gfk-breadcrumb` | `items` | `[]` | `{ label, href? }[]` |
+| | `label` | `'Breadcrumb'` | Accessible name |
+| `gfk-theme-toggle` | `darkLabel`, `lightLabel` | "Switch to dark/light mode" | |
+
+Slots: `[gfkAppBarStart]`, `[gfkAppBarBrand]` (app bar), `[gfkNavRailFooter]` (rail bottom).

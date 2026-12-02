@@ -1,0 +1,38 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as D from './display.stories';
+
+<Meta title="Components/Display and feedback/Empty state" />
+
+# Empty state
+
+What a list, table or page shows when there is nothing in it yet – and what to do next.
+
+**Use** for first-time empty screens ("No orders yet – create one") and for "no results" after search or filters ("Try a different search").
+**Don't use** for errors (use an alert) or while data is still loading (use skeletons or a spinner).
+
+<Canvas of={D.EmptyState} />
+
+```ts
+import { GfkEmptyState } from '@gic-forge-kit/ngx/empty-state';
+```
+```html
+<gfk-empty-state title="No orders yet" description="Orders you create appear here.">
+  <button gfkButton gfkEmptyActions (click)="create()">Create order</button>
+</gfk-empty-state>
+```
+
+The data table has its own empty and no-results states built on this component.
+
+## Accessibility
+
+- The icon is decorative; the title carries the meaning.
+- Offer the next step as a real button or link in `[gfkEmptyActions]`.
+- If the empty state appears after a search, the result count should also be announced (the data table does this).
+
+## API
+
+| Input | Default | Description |
+|---|---|---|
+| `title` | required | Main message |
+| `description` | – | Supporting sentence |
+| `icon` | `'gfk:inbox'` | Any registered icon |

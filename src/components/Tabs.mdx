@@ -1,0 +1,53 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as N from './navigation.stories';
+
+<Meta title="Components/Navigation and layout/Tabs" />
+
+# Tabs
+
+Switch between views of the same subject without leaving the page: *Details · Activity · Documents*.
+
+**Use** `line` tabs for sections of a page and `segmented` for switching a view mode (List / Board).
+**Don't use** tabs for steps in a process (use a stepper or separate pages) or for navigating between unrelated pages (use the navigation rail).
+
+<Canvas of={N.Tabs} />
+
+```ts
+import { GFK_TABS } from '@gic-forge-kit/ngx/tabs';
+```
+```html
+<gfk-tabs label="Order sections" [(selected)]="section">
+  <gfk-tab label="Details">…</gfk-tab>
+  <gfk-tab label="Activity" icon="history">…</gfk-tab>
+  <gfk-tab label="Documents" value="docs" disabled>…</gfk-tab>
+</gfk-tabs>
+```
+
+Panel content is created only when its tab is first opened.
+
+## Accessibility
+
+Built on `@angular/aria` tabs (WAI-ARIA tabs pattern):
+
+- `tablist` / `tab` / `tabpanel` roles, `aria-selected`, `aria-controls` and `aria-labelledby` are wired for you.
+- **Keyboard:** Tab moves into the tab list and then to the panel; ←/→ move between tabs, Home/End jump to first/last. Disabled tabs are skipped.
+- Give the list a `label` when there is more than one set of tabs on the page.
+
+## API
+
+**`gfk-tabs`**
+
+| Input / model | Default | Description |
+|---|---|---|
+| `selected` (model) | first enabled tab | Value of the selected tab |
+| `variant` | `'line'` | `line` or `segmented` |
+| `label` | – | Accessible name of the tab list |
+
+**`gfk-tab`**
+
+| Input | Default | Description |
+|---|---|---|
+| `label` | required | Tab text |
+| `value` | `label` | Value used by `selected` |
+| `icon` | – | Leading icon |
+| `disabled` | `false` | |

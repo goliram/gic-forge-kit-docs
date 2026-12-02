@@ -1,0 +1,51 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as F from './forms.stories';
+
+<Meta title="Components/Form controls/Checkbox, switch and radio" />
+
+# Checkbox, switch and radio
+
+| Control | Use for |
+|---|---|
+| **Checkbox** | Yes/no answers that apply when the form is submitted; several independent options; "select all" (with `indeterminate`) |
+| **Switch** | A setting that takes effect immediately (notifications on/off) |
+| **Radio group** | Pick exactly one of 2–6 visible options. More than that → a select |
+
+All three work with reactive forms, template forms (`ngModel`) and two-way binding (`[(checked)]`, `[(value)]`).
+
+<Canvas of={F.Choices} />
+
+```ts
+import { GFK_CHOICE } from '@gic-forge-kit/ngx/choice';
+```
+```html
+<gfk-checkbox formControlName="terms" description="Required to continue">I accept the terms</gfk-checkbox>
+<gfk-switch [(checked)]="emailAlerts">Email alerts</gfk-switch>
+
+<gfk-radio-group label="Plan" formControlName="plan" orientation="horizontal">
+  <gfk-radio value="basic">Basic</gfk-radio>
+  <gfk-radio value="pro" description="Includes reports">Pro</gfk-radio>
+</gfk-radio-group>
+```
+
+## Accessibility
+
+- Each control is a real native `<input>` inside a `<label>`, so clicking the text works and screen readers get the right role and state.
+- `description` is linked with `aria-describedby`; `invalid` sets `aria-invalid`.
+- The radio group is a `<fieldset>` with `role="radiogroup"` and its `label` as the `<legend>`. Arrow keys move between options.
+- Labels state the option positively ("Email alerts", not "Disable email alerts").
+
+## API
+
+**`gfk-checkbox`, `gfk-switch`**
+
+| Input / model | Default | Description |
+|---|---|---|
+| `checked` (model) | `false` | Checked state |
+| `disabled` (model) | `false` | Disabled |
+| `indeterminate` (model, checkbox only) | `false` | Mixed state for "select all" |
+| `description` | – | Secondary text under the label |
+| `invalid` | `false` | Error state |
+
+**`gfk-radio-group`** – `value` (model), `label`, `orientation` (`vertical` / `horizontal`), `disabled` (model), `invalid`, `name`.
+**`gfk-radio`** – `value` (required), `description`, `disabled`.

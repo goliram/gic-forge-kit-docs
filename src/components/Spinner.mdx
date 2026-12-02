@@ -1,0 +1,33 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as D from './display.stories';
+
+<Meta title="Components/Display and feedback/Spinner" />
+
+# Spinner
+
+A small loading indicator for short waits.
+
+**Use** inside a button (`gfkButton [loading]` adds one for you), in a small panel, or next to "Loading…" text.
+**Don't use** for page-sized loading (use skeletons) or long tasks with known progress (use a progress bar).
+
+<Canvas of={D.Loading} />
+
+```ts
+import { GfkSpinner } from '@gic-forge-kit/ngx/spinner';
+```
+```html
+<gfk-spinner label="Loading orders" />       <!-- the only sign of loading -->
+<span><gfk-spinner size="sm" /> Loading…</span>   <!-- text already says it -->
+```
+
+## Accessibility
+
+- With a `label`, the spinner is `role="status"` and announced. Without one it is decorative (`aria-hidden`) – use that only when nearby text already says what is happening.
+- Animation respects `prefers-reduced-motion`.
+
+## API
+
+| Input | Default | Description |
+|---|---|---|
+| `size` | `'md'` | `sm`, `md`, `lg` |
+| `label` | – | Accessible text; makes the spinner a live status |

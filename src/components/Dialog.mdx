@@ -1,0 +1,77 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as O from './overlays.stories';
+
+<Meta title="Components/Overlays/Dialog" />
+
+# Dialog
+
+A focused task or decision on top of the page. On mobile it becomes a bottom sheet.
+
+**Use** for confirming destructive actions, short forms (rename, add a note) and details that need full attention.
+**Don't use** for long forms or multi-step flows (use a page), or for information the user should keep seeing (use an inline panel).
+
+<Canvas of={O.DialogsAndToasts} />
+
+## Confirm
+
+```ts
+import { GfkDialogService } from '@gic-forge-kit/ngx/dialog';
+
+const ok = await this.dialog.confirm({
+  title: 'Delete invoice INV-0042?',
+  message: 'This cannot be undone.',
+  confirmText: 'Delete invoice',
+  intent: 'danger',
+});
+```
+
+## Your own content
+
+```ts
+@Component({
+  imports: [GfkDialogHeader, GfkDialogBody, GfkDialogFooter, GfkDialogClose, GfkButton],
+  template: `
+    <gfk-dialog-header titleId="rename-title">Rename report</gfk-dialog-header>
+    <gfk-dialog-body>…</gfk-dialog-body>
+    <gfk-dialog-footer>
+      <button gfkButton variant="outline" intent="neutral" gfkDialogClose>Cancel</button>
+      <button gfkButton [gfkDialogClose]="name()">Save</button>
+    </gfk-dialog-footer>
+  `,
+})
+export class RenameDialog { data = inject(DIALOG_DATA); }
+
+const ref = this.dialog.open<string>(RenameDialog, { data: report, size: 'sm', ariaLabel: 'Rename report' });
+ref.closed.subscribe((name) => name && this.rename(name));
+```
+
+## Accessibility
+
+Built on the CDK Dialog:
+
+- `role="dialog"`, `aria-modal`, **focus trapped** inside, the first focusable element receives focus, and focus returns to the opener on close.
+- **Escape** closes; clicking the backdrop closes unless `closeOnBackdrop: false` (use that for forms with unsaved input).
+- Name the dialog with `ariaLabel`, or link the header title with `titleId` and `cdk: { ariaLabelledBy }`.
+- Page scroll is blocked while open.
+- Confirm buttons say what they do ("Delete invoice"), never just "OK".
+
+## API
+
+**`GfkDialogService`**
+
+| Method | Returns | Description |
+|---|---|---|
+| `open(component, options?)` | `DialogRef<R>` | Opens your component; `ref.closed` emits the result |
+| `confirm(options)` | `Promise<boolean>` | Ready-made confirm dialog |
+
+| `GfkDialogOptions` | Default | Description |
+|---|---|---|
+| `data` | – | Injected with `DIALOG_DATA` |
+| `size` | `'md'` | `sm`, `md`, `lg`, `xl` |
+| `closeOnBackdrop` | `true` | |
+| `ariaLabel` | – | Accessible name |
+| `cdk` | – | Any other CDK `DialogConfig` |
+
+`GfkConfirmOptions`: `title`, `message`, `confirmText`, `cancelText`, `intent`.
+`gfk-dialog-header`: `titleId`, `closable` (default `true`), `closeLabel` (default "Close").
+`[gfkDialogClose]="result"` closes with a result.

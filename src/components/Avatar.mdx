@@ -1,0 +1,38 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as D from './display.stories';
+
+<Meta title="Components/Display and feedback/Avatar" />
+
+# Avatar
+
+A person's photo, or their initials when there is no photo or it fails to load.
+
+**Use** next to names in lists, comments, app bar user menus. Group several with `gfkAvatarGroup`.
+**Don't use** as the only way to identify someone – show the name nearby where possible.
+
+<Canvas of={D.Avatars} />
+
+```ts
+import { GfkAvatar, GfkAvatarGroup } from '@gic-forge-kit/ngx/avatar';
+```
+```html
+<gfk-avatar name="Ada Lovelace" [src]="user.photoUrl" size="lg" />
+<div gfkAvatarGroup>
+  <gfk-avatar name="Ada Lovelace" />
+  <gfk-avatar name="Grace Hopper" />
+</div>
+```
+
+## Accessibility
+
+- The avatar is `role="img"` named by `name`; the photo's `alt` is the name too, and initials are hidden from screen readers so the name is read once.
+- If the name is already next to the avatar, the duplicate is acceptable; inside a labelled button, prefer the button's label.
+
+## API
+
+| Input | Default | Description |
+|---|---|---|
+| `name` | required | Full name: accessible label and source of the initials |
+| `src` | – | Photo URL; falls back to initials on error |
+| `size` | `'md'` | `sm`, `md`, `lg`, `xl` |
+| `shape` | `'circle'` | `circle` or `square` (for teams, organisations) |

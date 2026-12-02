@@ -1,0 +1,51 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as D from './display.stories';
+
+<Meta title="Components/Display and feedback/Badge and tag" />
+
+# Badge and tag
+
+**Badge** – a short, read-only status or count: *Active*, *Overdue*, *3 new*.
+**Tag** – a label the user may add or remove, such as a filter chip or a category.
+
+**Don't use** either for actions (use a button) or for long text.
+
+<Canvas of={D.Badges} />
+<Canvas of={D.Tags} />
+
+```ts
+import { GfkBadge, GfkTag } from '@gic-forge-kit/ngx/badge';
+```
+```html
+<gfk-badge intent="success" dot>Active</gfk-badge>
+<gfk-badge intent="danger" variant="solid">Overdue</gfk-badge>
+
+@for (t of tags(); track t) {
+  <gfk-tag removable [removeLabel]="'Remove ' + t" (removed)="drop(t)">{{ t }}</gfk-tag>
+}
+```
+
+## Accessibility
+
+- The text is the meaning – colour and the dot only reinforce it. "Active" in green, never a green dot alone.
+- Give each remove button a specific `removeLabel` ("Remove Finance"), otherwise every button is read as just "Remove".
+- After removing a tag, move focus somewhere sensible (the next tag or the input that adds tags).
+
+## API
+
+**`gfk-badge`**
+
+| Input | Default | Description |
+|---|---|---|
+| `intent` | `'neutral'` | Any `GfkIntent` |
+| `variant` | `'soft'` | `soft`, `solid`, `outline` |
+| `dot` | `false` | Leading status dot |
+
+**`gfk-tag`**
+
+| Input / output | Default | Description |
+|---|---|---|
+| `intent` | `'neutral'` | Any `GfkIntent` |
+| `removable` | `false` | Shows a remove button |
+| `removeLabel` | `'Remove'` | Accessible name of the remove button |
+| `(removed)` | – | Remove button pressed |

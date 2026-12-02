@@ -1,0 +1,53 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as O from './overlays.stories';
+
+<Meta title="Components/Overlays/Toast" />
+
+# Toast
+
+A short message about something that just happened: "Invoice saved", "Export ready".
+
+**Use** to confirm an action or report a background result, optionally with one action ("Undo").
+**Don't use** for errors the user must fix on the page (use an alert or field error) or for anything that needs a decision (use a dialog).
+
+<Canvas of={O.DialogsAndToasts} />
+
+```ts
+import { GfkToastService } from '@gic-forge-kit/ngx/toast';
+
+private readonly toast = inject(GfkToastService);
+
+this.toast.success('Invoice saved');
+this.toast.error('Could not reach the server', 'Export failed');
+this.toast.show({ message: 'Order archived', intent: 'neutral', action: { label: 'Undo', run: () => this.restore() } });
+```
+
+The toast region is added to the page automatically the first time a toast is shown.
+
+## Behaviour
+
+- Toasts disappear after **5 seconds**; **error toasts stay** until closed (`duration: 0`).
+- Each toast has a close button; the action closes it too.
+
+## Accessibility
+
+- The region is `aria-live="polite"`; each toast is `role="status"`, error toasts are `role="alert"`.
+- Each intent has its own icon – colour is not the only signal.
+- Keep messages short and specific. Don't put the only copy of important information in a toast that disappears.
+
+## API
+
+| `GfkToastService` | Description |
+|---|---|
+| `show(options)` | Returns the toast id |
+| `success / error / info / warning(message, title?)` | Shortcuts |
+| `dismiss(id)`, `clear()` | Remove one / all |
+| `toasts` | Signal with the current toasts |
+
+| `GfkToastOptions` | Default | Description |
+|---|---|---|
+| `message` | required | |
+| `title` | – | |
+| `intent` | `'info'` | |
+| `duration` | 5000 (0 for danger) | ms; `0` = until closed |
+| `action` | – | `{ label, run }` |

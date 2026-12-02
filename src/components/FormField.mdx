@@ -1,0 +1,73 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as F from './forms.stories';
+
+<Meta title="Components/Form controls/Form field" />
+
+# Form field
+
+Wraps a text input, textarea or select with its label, hint, error message and optional prefix/suffix. Works with reactive forms, template forms and signal forms.
+
+**Use** for every text-like input. **Use the choice controls** (checkbox, switch, radio) for yes/no and pick-one questions.
+
+<Canvas of={F.TextFields} />
+<Canvas of={F.Select} />
+
+```ts
+import { GFK_FORM_FIELD } from '@gic-forge-kit/ngx/form-field';
+```
+```html
+<gfk-form-field label="Email" hint="We only use it for receipts.">
+  <input gfkInput type="email" formControlName="email" />
+</gfk-form-field>
+
+<gfk-form-field label="Amount">
+  <span gfkPrefix>SGD</span>
+  <input gfkInput type="number" formControlName="amount" />
+</gfk-form-field>
+
+<gfk-form-field label="Country">
+  <select gfkInput formControlName="country">…</select>
+</gfk-form-field>
+```
+
+## Validation
+
+Errors appear **once the control is touched** – on blur, or when you call `form.markAllAsTouched()` on submit – and replace the hint. Messages come from the control's errors:
+
+| Error | Message |
+|---|---|
+| `required` | "Email is required" (uses the label) |
+| `email` | "Enter a valid email address" |
+| `minlength` / `maxlength` | "Enter at least 8 characters" / "no more than …" |
+| `min` / `max` | "Enter 1 or more" / "… or less" |
+| `pattern` | "Enter a value in the correct format" |
+
+Change or translate them app-wide with `provideGfkErrorMessages({ required: (_e, label) => … })`, or pass a server error directly with `[error]="'Email already registered'"`.
+
+## Accessibility
+
+- The label is a real `<label for>` linked to the input; the input gets an id automatically (or keep yours).
+- The hint or error is linked with `aria-describedby`; invalid inputs get `aria-invalid="true"`, required ones `aria-required="true"`.
+- The required `*` is hidden from screen readers – `aria-required` already says it.
+- The error message has an icon, so it does not rely on red alone.
+- Don't use placeholder text instead of a label.
+
+## API
+
+**`gfk-form-field`**
+
+| Input | Default | Description |
+|---|---|---|
+| `label` | – | Visible label |
+| `hint` | – | Help text below the input (hidden while an error shows) |
+| `error` | – | Explicit error text, shown regardless of the control state |
+| `required` | `false` | Shows `*` when the control has no `required` validator |
+
+**`input[gfkInput]`, `textarea[gfkInput]`, `select[gfkInput]`**
+
+| Input | Default | Description |
+|---|---|---|
+| `size` | `'md'` | `sm`, `md`, `lg` |
+| `id` | generated | Keep your own id if you need one |
+
+`[gfkPrefix]` / `[gfkSuffix]` – text or icons inside the input box.

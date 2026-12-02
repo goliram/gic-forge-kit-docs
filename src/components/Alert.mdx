@@ -1,0 +1,46 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as D from './display.stories';
+
+<Meta title="Components/Display and feedback/Alert" />
+
+# Alert
+
+An inline message about the page or a section: an error to fix, a warning, a success or information.
+
+**Use** for messages that stay until the situation changes or the user dismisses them. Use `banner` for page-wide messages at the top.
+**Don't use** for short confirmations of an action (use a toast) or for field validation (the form field shows its own error).
+
+<Canvas of={D.Alerts} />
+
+```ts
+import { GfkAlert } from '@gic-forge-kit/ngx/alert';
+```
+```html
+<gfk-alert intent="danger" title="Payment failed" dismissible (dismissed)="hide()">
+  The card was declined.
+  <button gfkButton variant="outline" size="sm" gfkAlertActions>Try again</button>
+</gfk-alert>
+```
+
+## Anatomy
+
+Icon · title (optional) · message · actions (`[gfkAlertActions]`, optional) · close button (`dismissible`, optional).
+
+## Accessibility
+
+- `danger` and `warning` alerts get `role="alert"` and are announced immediately; other intents get `role="status"` (announced politely).
+- Colour is never the only signal: each intent has its own icon. Keep the title meaningful on its own ("Payment failed", not "Error").
+- The close button is labelled by `dismissLabel` ("Dismiss" by default).
+- Don't render an alert on page load just to show static text – screen readers announce it as urgent.
+
+## API
+
+| Input / output | Default | Description |
+|---|---|---|
+| `intent` | `'info'` | `info`, `success`, `warning`, `danger` (any `GfkIntent` works) |
+| `title` | – | Bold first line |
+| `icon` | intent icon | Override the icon (`gfk:*` alias or `set:name`) |
+| `banner` | `false` | Full-width page banner style |
+| `dismissible` | `false` | Shows a close button |
+| `dismissLabel` | `'Dismiss'` | Accessible name of the close button |
+| `(dismissed)` | – | Emitted when the close button is pressed; you remove the alert |

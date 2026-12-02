@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as D from './display.stories';
+
+<Meta title="Components/Display and feedback/Progress and skeleton" />
+
+# Progress and skeleton
+
+**Progress bar** – how far a task has got (upload, import, multi-step process). Leave `value` empty when you can't measure it.
+**Skeleton** – grey placeholder shapes while content loads, so the layout doesn't jump.
+
+**Use a spinner instead** for short waits inside a button or small area. **Don't** show skeletons for more than a few seconds – switch to a message.
+
+<Canvas of={D.Loading} />
+
+```ts
+import { GfkProgress, GfkSkeleton } from '@gic-forge-kit/ngx/progress';
+```
+```html
+<gfk-progress [value]="uploaded()" [max]="total()" label="Uploading invoices" />
+<gfk-progress label="Importing" />                       <!-- indeterminate -->
+
+<gfk-skeleton width="40px" height="40px" shape="circle" />
+<gfk-skeleton width="60%" />
+```
+
+## Accessibility
+
+- The bar is `role="progressbar"` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` (omitted when indeterminate). Give it a specific `label`.
+- Skeletons are `aria-hidden`. Mark the region that is loading with `aria-busy="true"` and announce when content arrives if it matters.
+- Animations respect `prefers-reduced-motion`.
+
+## API
+
+**`gfk-progress`**
+
+| Input | Default | Description |
+|---|---|---|
+| `value` | – | Current value; empty = indeterminate |
+| `max` | `100` | Maximum value |
+| `intent` | `'primary'` | Bar colour |
+| `label` | `'Progress'` | Accessible name |
+
+**`gfk-skeleton`**
+
+| Input | Default | Description |
+|---|---|---|
+| `width`, `height` | `'100%'`, `'1em'` | Any CSS length |
+| `shape` | `'rect'` | `rect` or `circle` |
